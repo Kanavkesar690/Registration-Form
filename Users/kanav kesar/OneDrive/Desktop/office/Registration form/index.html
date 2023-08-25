@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="main">
+      <div class="container">
+        <h1>Bank Registration Form</h1>
+        <form id="registrationForm">
+          <label for="firstName">First Name:</label>
+          <input type="text" id="firstName" name="firstName" required />
+
+          <label for="lastName">Last Name:</label>
+          <input type="text" id="lastName" name="lastName" required />
+
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required />
+
+          <label for="mobile">Mobile:</label>
+          <input
+            type="number"
+            id="mobile"
+            name="mobile"
+            pattern="[0-9]{10}"
+            required
+          />
+
+          <label for="balance">Account Balance:</label>
+          <input
+            type="number"
+            id="balance"
+            name="balance"
+            min="3000"
+            required
+          />
+
+          <label for="panCard">PAN Card Number:</label>
+          <input
+            type="text"
+            id="panCard"
+            name="panCard"
+            pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}"
+            required
+          />
+
+          <label>Account Type:</label>
+          <select id="accountType" name="accountType" required>
+            <option value="" disabled selected>Select account type</option>
+            <option value="Saving">Saving</option>
+            <option value="Current">Current</option>
+          </select>
+
+          <label>Gender:</label>
+          <label for="male">Male</label>
+          <input type="radio" id="male" name="gender" value="Male" required />
+          <label for="female">Female</label>
+          <input
+            type="radio"
+            id="female"
+            name="gender"
+            value="Female"
+            required
+          />
+          <label for="other"> Other</label>
+          <input type="radio" id="other" name="gender" value="Other" required />
+
+          <label>Status:</label>
+          <label for="married">Married</label>
+          <input
+            type="radio"
+            id="married"
+            name="status"
+            value="Married"
+            required
+          />
+          <label for="unmarried">Unmarried</label>
+          <input
+            type="radio"
+            id="unmarried"
+            name="status"
+            value="Unmarried"
+            required
+          />
+          <label for="cheating">Cheating</label>
+          <input
+            type="radio"
+            id="cheating"
+            name="status"
+            value="Cheating"
+            required
+          />
+
+          <button type="submit">Submit</button>
+        </form>
+
+        <div class="search-container">
+          <input
+            type="text"
+            id="search-bar"
+            placeholder="Search"
+            name="search"
+          />
+          <button onclick="searchFun()" class="searchButton">Search</button>
+        </div>
+
+        <div class="table-wrapper">
+          <h3>Data Of Users</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Mobile</th>
+                <th>Account Number</th>
+                <th>Account Balance</th>
+                <th>Pancard</th>
+                <th>Account type</th>
+                <th>Gender</th>
+                <th>Marital Status</th>
+              </tr>
+            </thead>
+            <tbody id="tablebody"></tbody>
+          </table>
+          <div class="update-container">
+            <h3>Deposit Section</h3>
+            <input
+              type="number"
+              id="account-number"
+              placeholder="Account Number"
+              name="account"
+            />
+            <input
+              type="number"
+              id="amount"
+              placeholder="Enter amount"
+              name="amount"
+            />
+            <button onclick="updateBalance()">Update</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
